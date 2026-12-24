@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7a0c14">
+<title>psst… this is for you ♡</title>
+<meta name="description" content="a little surprise, made just for you">
+<meta property="og:title" content="psst… this is for you ♡">
+<meta property="og:description" content="a little surprise, made just for you">
+<meta property="og:image" content="assets/photos/hills-1.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28S3 20 3 11a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 9-13 17-13 17z' fill='%23b3122a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bungee&family=Caveat:wght@400;600;700&family=Gochi+Hand&family=Homemade+Apple&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,700;1,700&family=Special+Elite&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- shared svg bits -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
+    </filter>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e7a8"/>
+      <stop offset=".35" stop-color="#c99b3d"/>
+      <stop offset=".6" stop-color="#8b6421"/>
+      <stop offset=".85" stop-color="#e9c978"/>
+      <stop offset="1" stop-color="#a77b2c"/>
+    </linearGradient>
+    <symbol id="sparkle" viewBox="-10 -10 20 20"><path d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10z"/></symbol>
+    <symbol id="heart" viewBox="0 0 32 30"><path d="M16 29S2 20.5 2 10.5A7 7 0 0 1 16 8a7 7 0 0 1 14 2.5C30 20.5 16 29 16 29z"/></symbol>
+  </defs>
+</svg>
+
+<main id="app">
+
+  <!-- 1 · the question -->
+  <section class="scene is-active" id="ask">
+    <div class="ask-card">
+      <div class="ask-left">
+        <div class="script-wall" aria-hidden="true"></div>
+        <p class="fav-label">my favourite<br><span>person</span></p>
+        <figure class="oval-frame">
+          <img src="assets/photos/hills-1.jpg" alt="us">
+          <svg viewBox="0 0 200 260" aria-hidden="true">
+            <ellipse cx="100" cy="130" rx="90" ry="120" fill="none" stroke="url(#gold)" stroke-width="11"/>
+            <ellipse cx="100" cy="130" rx="90" ry="120" fill="none" stroke="#fff3c9" stroke-width="3" stroke-dasharray="0 9" stroke-linecap="round" opacity=".8"/>
+            <ellipse cx="100" cy="130" rx="81" ry="111" fill="none" stroke="url(#gold)" stroke-width="3"/>
+            <g fill="url(#gold)" stroke="#7a5418" stroke-width=".6">
+              <path d="M100 2c-9 0-15 6-13 12 2 5 9 4 9-1 0-3-3-4-4-2 1-6 14-6 16 1 2 6-5 9-8 7 4 3 13-1 12-8-1-5-6-9-12-9z"/>
+              <path d="M84 10c-10-8-26-6-30 3 6-4 15-3 20 2 3 3 7 1 10-5zM116 10c10-8 26-6 30 3-6-4-15-3-20 2-3 3-7 1-10-5z"/>
+              <path d="M100 258c-9 0-15-6-13-12 2-5 9-4 9 1 0 3-3 4-4 2 1 6 14 6 16-1 2-6-5-9-8-7 4-3 13 1 12 8-1 5-6 9-12 9z"/>
+              <path d="M20 70c-10 2-16 12-12 20 1-8 8-12 14-11zM180 70c10 2 16 12 12 20-1-8-8-12-14-11zM20 190c-10-2-16-12-12-20 1 8 8 12 14 11zM180 190c10-2 16-12 12-20-1 8-8 12-14 11z"/>
+              <circle cx="10" cy="130" r="5"/><circle cx="190" cy="130" r="5"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+      <div class="ask-right">
+        <p class="ask-q">I have a little surprise for you!<br><span>Wanna see it??</span></p>
+        <div class="ask-btns">
+          <button class="pill" id="yesBtn">Yes</button>
+          <button class="pill" id="noBtn">No</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · wrong answer -->
+  <section class="scene polka" id="wrong">
+    <div class="wrong-wrap">
+      <h2 class="wrong-title">WRONG ANSWER!!</h2>
+      <p class="wrong-sub">you have exactly <b id="count">3</b> seconds to reconsider.</p>
+      <div class="glare">
+        <div class="glare-photo"><img src="assets/photos/sunnies-3.jpg" alt=""></div>
+        <span class="bubble">excuse me??</span>
+      </div>
+      <button class="pill" id="tryAgain">Try again</button>
+    </div>
+  </section>
+
+  <!-- 3 · happy birthday my love -->
+  <section class="scene mint" id="hello">
+    <div class="hello-wrap">
+      <p class="tiny-to">to my personal ChatGPT 🧿</p>
+      <h1 class="hb">
+        <span class="hb-1">Happy Birthday</span>
+        <span class="hb-2">my love</span>
+      </h1>
+      <button class="link-next" data-go="gifts">open your gifts &gt;&gt;</button>
+    </div>
+
+    <div class="player music-only">
+      <button class="vinyl" id="vinyl" aria-label="play our song">
+        <span class="vinyl-label"><img src="assets/photos/flower-sunnies.jpg" alt=""></span>
+      </button>
+      <span class="tonearm" aria-hidden="true"></span>
+      <span class="player-hint">tap the record ♫</span>
+    </div>
+
+    <div class="rainbow" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b></div>
+
+    <figure class="polaroid hello-pol">
+      <span class="tape"></span>
+      <img src="assets/photos/butterfly.jpg" alt="">
+      <figcaption>my favourite butterfly 🦋</figcaption>
+    </figure>
+
+    <div class="flutter" data-butterflies="7"></div>
+  </section>
+
+  <!-- 4 · gifts -->
+  <section class="scene polka" id="gifts">
+    <div class="gifts-wrap">
+      <h2 class="gifts-title">GIFTS FOR YOU!!</h2>
+      <div class="gift-row">
+        <button class="gift" data-gift="letter" aria-label="gift one">
+          <span class="gift-lid"><span class="bow"></span></span><span class="gift-box"></span>
+          <span class="gift-tag">a letter ♡</span>
+        </button>
+        <button class="gift" data-gift="memories" aria-label="gift two">
+          <span class="gift-lid"><span class="bow"></span></span><span class="gift-box"></span>
+          <span class="gift-tag">memories ♡</span>
+        </button>
+        <button class="gift" data-gift="movies" aria-label="gift three">
+          <span class="gift-lid"><span class="bow"></span></span><span class="gift-box"></span>
+          <span class="gift-tag">our movies ♡</span>
+        </button>
+      </div>
+      <p class="gifts-hint">click any gift to open</p>
+      <button class="link-next is-hidden" id="afterGifts" data-go="life">one more thing &gt;&gt;</button>
+    </div>
+  </section>
+
+  <!-- 5a · the letter -->
+  <section class="scene desk" id="letter">
+    <div class="env-stage" id="envStage">
+      <button class="envelope" id="envelope" aria-label="open the letter">
+        <span class="env-back"></span>
+        <span class="env-paper">my letter<br>for you</span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="seal"><svg viewBox="0 0 32 30"><use href="#heart"/></svg></span>
+      </button>
+      <p class="tap-hint">tap to open</p>
+    </div>
+
+    <div class="letter-spread" id="letterSpread">
+      <figure class="polaroid letter-pol">
+        <img src="assets/photos/hill-hug.jpg" alt="">
+        <span class="ribbon-bow" aria-hidden="true"></span>
+      </figure>
+      <article class="letter-paper">
+        <span class="pin" aria-hidden="true"></span>
+        <h3>To My Personal Chatgpt 🧿❣️</h3>
+        <div class="poem">
+          <p>I don't always express what's in my heart,<br>But you're my favourite blessing, right from the start.<br>Since you walked into my life, ordinary days shine,<br>And somehow, your happiness feels just like mine.</p>
+          <p>You're my peace, my home, my midnight cheer,<br>My favourite gossip partner, always so dear.<br>Through every high and low, wherever life takes me,<br>I'm just grateful that life brought you to me.</p>
+          <p>May you always be happy, loved and blessed,<br>And may God give you patience (you know the rest 😂).<br>Happy Happiest Birthday, my Gossip Queen!<br>Love you A LOT, LOT, LOT! ❤️</p>
+        </div>
+      </article>
+    </div>
+    <button class="link-back" data-go="gifts">&lt;&lt; back to gifts</button>
+  </section>
+
+  <!-- 5b · memories -->
+  <section class="scene stripes" id="memories">
+    <div class="sparkles" data-count="16"></div>
+    <h2 class="ransom" data-word="MEMORIES"></h2>
+    <p class="drag-hint">drag sideways · tap a photo</p>
+    <div class="clothesline" id="line1"></div>
+    <div class="clothesline" id="line2"></div>
+    <p class="neon">Miss us together</p>
+    <button class="link-back light" data-go="gifts">&lt;&lt; back to gifts</button>
+  </section>
+
+  <!-- 5c · movies -->
+  <section class="scene gingham" id="movies">
+    <div class="win">
+      <div class="win-bar">
+        <span class="win-dots"><i></i><i></i><i></i></span>
+        <span class="win-title">our_little_movies ♡</span>
+        <span class="win-x">×</span>
+      </div>
+      <div class="win-body">
+        <p class="win-hint">click each one to play ▶</p>
+        <div class="reel" id="reel"></div>
+      </div>
+    </div>
+    <button class="link-back blue" data-go="gifts">&lt;&lt; back to gifts</button>
+  </section>
+
+  <!-- 6 · how my life turned -->
+  <section class="scene white" id="life">
+    <div class="newsprint" aria-hidden="true"></div>
+    <div class="life-grid">
+      <div class="life-photos">
+        <img class="deckle" src="assets/photos/yellow-2.jpg" alt="">
+        <img class="deckle small" src="assets/photos/car-selfie.jpg" alt="">
+        <span class="stamp-heart" aria-hidden="true"><svg viewBox="0 0 32 30"><use href="#heart"/></svg><svg viewBox="0 0 32 30"><use href="#heart"/></svg></span>
+      </div>
+      <div class="life-text">
+        <h2 class="life-title">How my life turned<br><em>after you.</em></h2>
+        <ul class="life-list">
+          <li>ordinary days started shining</li>
+          <li>your happiness started feeling like mine</li>
+          <li>I found my peace, and my home</li>
+          <li>I got a midnight cheer, every night</li>
+          <li>and a gossip partner for life 😌</li>
+        </ul>
+      </div>
+    </div>
+    <div class="garden" id="lifeGarden" data-flowers="14"></div>
+    <div class="flutter" data-butterflies="2"></div>
+    <button class="link-next ink" data-go="book">our little story &gt;&gt;</button>
+  </section>
+
+  <!-- 7 · the book -->
+  <section class="scene desk dark" id="book">
+    <div class="book-stage">
+      <div class="book" id="theBook"></div>
+    </div>
+    <p class="book-hint">tap the right page to turn · left page to go back</p>
+    <div class="book-nav">
+      <button class="link-back light" data-go="life">&lt;&lt; back</button>
+      <button class="link-next light is-hidden" id="afterBook" data-go="camera">next &gt;&gt;</button>
+    </div>
+  </section>
+
+  <!-- 8 · camera -->
+  <section class="scene stripes" id="camera">
+    <div class="sparkles" data-count="14"></div>
+    <div class="cam-wrap">
+      <h2 class="ransom" data-word="HAPPY"></h2>
+      <div class="camera">
+        <span class="cam-flashwin"></span>
+        <button class="cam-shutter" id="shutter" aria-label="take a photo"></button>
+        <div class="cam-screen"><img id="camImg" src="assets/photos/suit.jpg" alt=""><span class="cam-rec">● REC</span><span class="cam-date"></span></div>
+        <div class="cam-lens"><i></i></div>
+        <span class="cam-brand">Birthday Cam</span>
+      </div>
+      <h2 class="ransom" data-word="BIRTHDAY"></h2>
+      <p class="cam-hint">press the button on top of the camera</p>
+    </div>
+    <div class="flash" id="flash"></div>
+    <button class="link-next light" data-go="cake">cake time &gt;&gt;</button>
+  </section>
+
+  <!-- 9 · cake -->
+  <section class="scene polka deep" id="cake">
+    <div class="cake-wrap">
+      <h2 class="cake-title">make a wish…</h2>
+      <p class="cake-sub" id="cakeSub">then tap the candles to blow them out</p>
+      <div class="cake">
+        <div class="candles" id="candles">
+          <button class="candle" aria-label="candle"><span class="flame"></span><span class="smoke"></span></button>
+          <button class="candle" aria-label="candle"><span class="flame"></span><span class="smoke"></span></button>
+          <button class="candle" aria-label="candle"><span class="flame"></span><span class="smoke"></span></button>
+          <button class="candle" aria-label="candle"><span class="flame"></span><span class="smoke"></span></button>
+          <button class="candle" aria-label="candle"><span class="flame"></span><span class="smoke"></span></button>
+        </div>
+        <div class="tier top"><span class="drips"></span></div>
+        <div class="tier bottom"><span class="drips"></span><span class="piping"></span></div>
+        <div class="plate"></div>
+      </div>
+      <button class="link-next is-hidden" id="afterCake" data-go="finale">one last thing &gt;&gt;</button>
+    </div>
+  </section>
+
+  <!-- 10 · finale -->
+  <section class="scene night" id="finale">
+    <div class="stars" data-count="40"></div>
+    <div class="finale-wrap">
+      <h2 class="hb-night"><span>Happy</span> <span>Birthday</span> <span>Babe</span></h2>
+      <div class="note-clip">
+        <span class="binder" aria-hidden="true"></span>
+        <p>no matter how many birthdays come and go, I'll be right here — loving you a lot, lot, lot, and cheering for you the loudest.</p>
+        <span class="note-flower" aria-hidden="true"></span>
+      </div>
+      <button class="link-next light" id="restart">restart ↺</button>
+    </div>
+    <div class="garden night-garden" id="finalGarden" data-flowers="34"></div>
+    <div class="flutter" data-butterflies="4"></div>
+  </section>
+
+</main>
+
+<!-- floating music button -->
+<button class="music-fab music-only" id="musicFab" aria-label="pause or play the song"><span></span></button>
+<audio id="song" src="assets/music/our-song.mp3" preload="auto" loop></audio>
+
+<!-- viewer -->
+<div class="viewer" id="viewer" aria-hidden="true">
+  <div class="viewer-card" id="viewerCard"></div>
+  <button class="viewer-close" id="viewerClose" aria-label="close">×</button>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="js/main.js"></script>
+</body>
+</html>
